@@ -84,4 +84,4 @@ Errors: `400` (empty ya 5000 characters se zyada input), `405` (sirf POST).
 
 ## Team
 
-Team SANT, Hackday Dec (TrishulX), 12 Dec 2026.
+Team SANT
