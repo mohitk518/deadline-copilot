@@ -19,13 +19,6 @@ Mail ya text paste karo, aur **Extract** dabao. App:
 - Edit, delete aur type filter (Registration, Submission, Event) deta hai
 - Data sirf browser localStorage mein rehta hai, server par kuch store nahi hota
 
-## Screenshots
-
-| | |
-|---|---|
-| ![Extract](docs/01-extract.png) | ![Deadlines list](docs/02-deadlines.png) |
-| ![ICS download](docs/03-ics-download.png) | ![Google Calendar import](docs/04-gcal-import.png) |
-
 ## Tech stack
 
 - Frontend: React, Vite, TypeScript, Tailwind CSS
