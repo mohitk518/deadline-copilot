@@ -105,7 +105,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: "llama-3.1-8b-instant",
         temperature: 0,
         response_format: { type: "json_object" },
         messages: [
@@ -114,7 +114,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         ],
       }),
     });
-    if (!r.ok) throw new Error(`LLM ${r.status}`);
+    if (!r.ok) {
+      const errText = await r.text();
+      console.error("GROQ_ERROR", r.status, errText);
+      throw new Error(`LLM ${r.status}`);
+    }
     const data = await r.json();
     const parsed = JSON.parse(data.choices[0].message.content);
     const items = (parsed.items ?? []).filter(isValid).map((i: any) => ({
@@ -126,7 +130,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       source: "llm" as const,
     }));
     return res.status(200).json({ items });
-  } catch {
+  } catch (e) {
+    console.error("LLM_CATCH", e);
     return res.status(200).json({
       items: parseFallback(text),
       warning: "LLM fail hua. Fallback mode mein extract hua.",
